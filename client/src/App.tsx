@@ -1,35 +1,48 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-
+import PortalLayout from "./components/PortalLayout";
+import DashboardPage from "./pages/DashboardPage";
+import ReceiptsPage from "./pages/ReceiptsPage";
+import InsightsPage from "./pages/InsightsPage";
+import BudgetPage from "./pages/BudgetPage";
+import SettingsPage from "./pages/SettingsPage";
+import OnboardingPage from "./pages/OnboardingPage";
+import LandingOverview from "./pages/LandingOverview";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
+      <Route path="/" component={LandingOverview} />
+      <Route path="/onboarding" component={OnboardingPage} />
+      <Route path="/dashboard">
+        {() => <PortalLayout activePage="dashboard"><DashboardPage /></PortalLayout>}
+      </Route>
+      <Route path="/receipts">
+        {() => <PortalLayout activePage="receipts"><ReceiptsPage /></PortalLayout>}
+      </Route>
+      <Route path="/insights">
+        {() => <PortalLayout activePage="insights"><InsightsPage /></PortalLayout>}
+      </Route>
+      <Route path="/budget">
+        {() => <PortalLayout activePage="budget"><BudgetPage /></PortalLayout>}
+      </Route>
+      <Route path="/settings">
+        {() => <PortalLayout activePage="settings"><SettingsPage /></PortalLayout>}
+      </Route>
+      <Route>
+        {() => <PortalLayout activePage="dashboard"><DashboardPage /></PortalLayout>}
+      </Route>
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
